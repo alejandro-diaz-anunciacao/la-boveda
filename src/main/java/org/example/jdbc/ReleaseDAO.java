@@ -68,7 +68,7 @@ public class ReleaseDAO {
     }
 
     public void delete(int id) {
-        String sql = "DELETE FORM lanzamientos WHERE id = ?";
+        String sql = "DELETE FROM lanzamientos WHERE id = ?";
 
         try (
                 Connection conn = DatabaseConnection.getConnection();

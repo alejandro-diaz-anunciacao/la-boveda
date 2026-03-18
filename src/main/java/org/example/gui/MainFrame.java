@@ -17,7 +17,6 @@ public class MainFrame extends JFrame{
     private DefaultTableModel tableModel;
     private ReleaseDAO releaseDAO;
     private String selectedCoverPath = "";
-    private JLabel lblCoverPreview;
 
     public MainFrame() {
         releaseDAO = new ReleaseDAO();
@@ -37,13 +36,6 @@ public class MainFrame extends JFrame{
 
     private void initComponents() {
         // INSTANCIACIÓN DE COMPONENTES
-
-        // Portada Álbum
-        lblCoverPreview = new JLabel("No Cover");
-        lblCoverPreview.setHorizontalAlignment(SwingConstants.CENTER);
-        lblCoverPreview.setBorder(BorderFactory.createLineBorder(Color.GRAY));
-        lblCoverPreview.setPreferredSize(new Dimension(150, 150));
-
         txtName = new JTextField();
         txtIsrc = new JTextField();
         txtGenre = new JTextField();
@@ -223,7 +215,7 @@ public class MainFrame extends JFrame{
             }
 
             // Sacamos el ID de la columna 0
-            int id = (int) tableModel.getValueAt(selectedRow, 0);
+            int id = Integer.parseInt(tableModel.getValueAt(selectedRow, 1).toString());
 
             int confirm = JOptionPane.showConfirmDialog(this, "¿Borrar este lanzamiento?", "Confirmar", JOptionPane.YES_NO_OPTION);
             if (confirm == JOptionPane.YES_OPTION) {
